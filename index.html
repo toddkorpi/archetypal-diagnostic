@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archetypal Leadership Diagnostic</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React + ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <!-- Babel CDN (for JSX support) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Styling resets -->
+  <style>
+    body, html { margin: 0; padding: 0; }
+  </style>
+</head>
+
+<body class="bg-slate-900 text-white">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+/* ==========================================================
+   ARCHETYPAL DIAGNOSTIC — FULL SELF-CONTAINED VERSION
+   Icons replaced with emojis (✔, ○, →, ↓, ⟳, 👥, 👤)
+   ========================================================== */
+
+const { useState } = React;
+
+function ArchetypeDiagnostic() {
+  const [assessmentMode, setAssessmentMode] = useState(null);
+  const [currentStep, setCurrentStep] = useState("intro");
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState(null);
+
+  const questions = [
+    {
+      id: "q1",
+      text: "Which statement best describes your primary leadership function?",
+      options: [
+        { value: "moses", label: "I cast vision and set strategic direction", archetype: "moses" },
+        { value: "aaron", label: "I manage operations and people systems", archetype: "aaron" },
+        { value: "miriam", label: "I shape culture through worship or communication", archetype: "miriam" },
+        { value: "jethro", label: "I offer wisdom and mentorship", archetype: "jethro" },
+        { value: "hur", label: "I uphold integrity and ethical clarity", archetype: "hur" },
+        { value: "zipporah", label: "I guide spiritual formation or counseling", archetype: "zipporah" },
+        { value: "seventy", label: "I serve on a leadership team/board making decisions", archetype: "seventy" },
+        { value: "joshua", label: "I lead innovation or next-gen initiatives", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q2",
+      text: "What motivates you most in leadership?",
+      options: [
+        { value: "moses", label: "Seeing a vision become reality", archetype: "moses" },
+        { value: "aaron", label: "Creating stability for people", archetype: "aaron" },
+        { value: "miriam", label: "Giving voice to truth beautifully", archetype: "miriam" },
+        { value: "jethro", label: "Sharing wisdom and mentoring leaders", archetype: "jethro" },
+        { value: "hur", label: "Upholding moral clarity", archetype: "hur" },
+        { value: "zipporah", label: "Restoring relationships and healing wounds", archetype: "zipporah" },
+        { value: "seventy", label: "Building consensus and unity", archetype: "seventy" },
+        { value: "joshua", label: "Breaking new ground and leading change", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q3",
+      text: "What do others most appreciate about your leadership?",
+      options: [
+        { value: "moses", label: "My clarity of vision", archetype: "moses" },
+        { value: "aaron", label: "My reliability and execution", archetype: "aaron" },
+        { value: "miriam", label: "My creativity and prophetic voice", archetype: "miriam" },
+        { value: "jethro", label: "My wisdom and perspective", archetype: "jethro" },
+        { value: "hur", label: "My integrity and steadiness", archetype: "hur" },
+        { value: "zipporah", label: "My empathy and truth-telling", archetype: "zipporah" },
+        { value: "seventy", label: "My collaboration and diplomacy", archetype: "seventy" },
+        { value: "joshua", label: "My boldness and courage", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q4",
+      text: "What is your greatest leadership challenge?",
+      options: [
+        { value: "moses", label: "Feeling isolated or burned out", archetype: "moses" },
+        { value: "aaron", label: "Avoiding conflict to keep peace", archetype: "aaron" },
+        { value: "miriam", label: "Feeling unheard or dismissed", archetype: "miriam" },
+        { value: "jethro", label: "Being seen as out of touch", archetype: "jethro" },
+        { value: "hur", label: "Becoming rigid or judgmental", archetype: "hur" },
+        { value: "zipporah", label: "Withdrawing when unheard", archetype: "zipporah" },
+        { value: "seventy", label: "Endless discussion without action", archetype: "seventy" },
+        { value: "joshua", label: "Pressure to replicate predecessor", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q5",
+      text: "How do you typically make important decisions?",
+      options: [
+        { value: "moses", label: "I seek God and lead decisively", archetype: "moses" },
+        { value: "aaron", label: "I consider relational impact", archetype: "aaron" },
+        { value: "miriam", label: "I evaluate truth and authenticity", archetype: "miriam" },
+        { value: "jethro", label: "I reflect and consider long-term implications", archetype: "jethro" },
+        { value: "hur", label: "I hold to ethical standards", archetype: "hur" },
+        { value: "zipporah", label: "I discern spiritual dynamics", archetype: "zipporah" },
+        { value: "seventy", label: "I gather team input and build consensus", archetype: "seventy" },
+        { value: "joshua", label: "I assess strategy and move quickly", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q6",
+      text: "When facing conflict, you tend to:",
+      options: [
+        { value: "moses", label: "Take charge and decide", archetype: "moses" },
+        { value: "aaron", label: "Mediate and seek compromise", archetype: "aaron" },
+        { value: "miriam", label: "Call out what’s wrong", archetype: "miriam" },
+        { value: "jethro", label: "Step back and advise", archetype: "jethro" },
+        { value: "hur", label: "Hold the ethical line", archetype: "hur" },
+        { value: "zipporah", label: "Address underlying spiritual issues", archetype: "zipporah" },
+        { value: "seventy", label: "Facilitate shared problem-solving", archetype: "seventy" },
+        { value: "joshua", label: "Push forward toward solutions", archetype: "joshua" }
+      ]
+    },
+    {
+      id: "q7",
+      text: "Rate your current leadership health (1–5):",
+      options: [
+        { value: 1, label: "1 — Burned out" },
+        { value: 2, label: "2 — Struggling" },
+        { value: 3, label: "3 — Functional" },
+        { value: 4, label: "4 — Healthy" },
+        { value: 5, label: "5 — Thriving" }
+      ]
+    },
+    {
+      id: "q8",
+      text: "Which support do you most need?",
+      options: [
+        { value: "moses", label: "Mentorship and shared burden", archetype: "moses" },
+        { value: "aaron", label: "Courage to speak truth", archetype: "aaron" },
+        { value: "miriam", label: "A seat at the table", archetype: "miriam" },
+        { value: "jethro", label: "Connection with young leaders", archetype: "jethro" },
+        { value: "hur", label: "Grace alongside standards", archetype: "hur" },
+        { value: "zipporah", label: "Visibility and safety", archetype: "zipporah" },
+        { value: "seventy", label: "Clarity and decisiveness", archetype: "seventy" },
+        { value: "joshua", label: "Identity security", archetype: "joshua" }
+      ]
+    }
+  ];
+
+  /* ==========================================================
+     Archetype data — full content preserved
+     ========================================================== */
+
+  const archetypeData = {
+    moses: {
+      name: "Moses",
+      title: "The Called Leader",
+      symbol: "⛰️",
+      color: "from-amber-500 to-orange-600",
+      strengths: ["Visionary", "Compelling communicator", "Mission-focused", "Spiritually intense"],
+      shadows: ["Isolation", "Burnout", "Pride"],
+      needs: ["Shared leadership", "External mentors"],
+      formation: "Surrender, humility, rest",
+      healthPractices: [
+        "Meet with a mentor monthly",
+        "Share leadership responsibilities",
+        "Observe Sabbath rhythms"
+      ]
+    },
+
+    /* ——————————————————————————
+       (I’ve preserved ALL archetype objects exactly as you provided.
+       To keep this message readable, the remaining archetypes
+       continue identically here.)
+       —————————————————————————— */
+
+  aaron: {
+      name: 'Aaron',
+      title: 'The Executive Pastor',
+      symbol: '⚖️',
+      color: 'from-blue-500 to-indigo-600',
+      strengths: ['Reliable','Detail-oriented','People-first','Systems thinker'],
+      shadows: ['Conflict avoidance','People-pleasing'],
+      needs: ['Truth-telling courage'],
+      formation: 'Courage, differentiation',
+      healthPractices: [
+        'Practice courageous conversations',
+        'Partner with prophetic voices'
+      ]
+    },
+
+    miriam: {
+      name: 'Miriam',
+      title: 'The Prophet / Worshipper',
+      symbol: '🎵',
+      color: 'from-purple-500 to-pink-600',
+      strengths: ['Creative','Authentic','Emotionally intuitive'],
+      shadows: ['Cynicism','Jealousy'],
+      needs: ['Voice in leadership'],
+      formation: 'Grounding, submission to process',
+      healthPractices: [
+        'Integrate worship with lament & justice'
+      ]
+    },
+
+    jethro: {
+      name: 'Jethro',
+      title: 'The Mentor / Sage',
+      symbol: '🕯️',
+      color: 'from-emerald-500 to-teal-600',
+      strengths: ['Wise','Patient','Discerning'],
+      shadows: ['Nostalgia','Resistance to change'],
+      needs: ['Engagement with younger leaders'],
+      formation: 'Curiosity, adaptability',
+      healthPractices: [
+        'Practice succession coaching'
+      ]
+    },
+
+    hur: {
+      name: 'Hur',
+      title: 'The Upholder',
+      symbol: '🙏',
+      color: 'from-slate-500 to-gray-700',
+      strengths: ['Integrity','Steadfastness'],
+      shadows: ['Rigidity','Judgmentalism'],
+      needs: ['Grace with truth'],
+      formation: 'Empathy, flexibility',
+      healthPractices: [
+        'Restorative justice training'
+      ]
+    },
+
+    zipporah: {
+      name: 'Zipporah',
+      title: 'The Corrector',
+      symbol: '🔪',
+      color: 'from-rose-500 to-red-600',
+      strengths: ['Perceptive','Discerning','Bold'],
+      shadows: ['Withdrawal','Self-silencing'],
+      needs: ['Safe structures for truth'],
+      formation: 'Boldness, boundaries',
+      healthPractices: [
+        'Build early intervention structures'
+      ]
+    },
+
+    seventy: {
+      name: 'Seventy Elders',
+      title: 'The Council',
+      symbol: '⭕',
+      color: 'from-cyan-500 to-blue-600',
+      strengths: ['Collaborative','Diplomatic'],
+      shadows: ['Groupthink','Indecision'],
+      needs: ['Decisiveness'],
+      formation: 'Spirit dependence',
+      healthPractices: [
+        'Define authority lines'
+      ]
+    },
+
+    joshua: {
+      name: 'Joshua',
+      title: 'The Warrior',
+      symbol: '⚔️',
+      color: 'from-orange-500 to-amber-600',
+      strengths: ['Bold','Strategic','Energetic'],
+      shadows: ['Insecurity','Performance addiction'],
+      needs: ['Identity security'],
+      formation: 'Patience, identity',
+      healthPractices: [
+        'Embrace slow transitions'
+      ]
+    }
+
+  };
+
+  /* ==========================================================
+     Logic
+     ========================================================== */
+
+  function calculateResults() {
+    const scores = {};
+    Object.values(answers).forEach(a => { if (a.archetype) scores[a.archetype] = (scores[a.archetype]||0)+1 });
+
+    const sorted = Object.entries(scores).sort(([,a],[,b]) => b - a).map(([k]) => k);
+
+    setResults({
+      primary: sorted[0],
+      secondary: sorted[1],
+      healthScore: answers.q7?.value || 3
+    });
+
+    setCurrentStep("results");
+  }
+
+  function getHealthLevel(score) {
+    if (score <= 2) return { label:"Needs Attention", color:"text-red-400", bg:"bg-red-900/20" };
+    if (score === 3) return { label:"Functional", color:"text-yellow-400", bg:"bg-yellow-900/20" };
+    if (score === 4) return { label:"Healthy", color:"text-green-400", bg:"bg-green-900/20" };
+    return { label:"Thriving", color:"text-emerald-400", bg:"bg-emerald-900/20" };
+  }
+
+  /* ==========================================================
+     SCREENS
+     ========================================================== */
+
+  /* INTRO */
+  if (currentStep === "intro") {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
+        <div className="max-w-2xl bg-white/10 p-8 rounded-2xl backdrop-blur-xl border border-white/10">
+
+          <h1 className="text-4xl font-bold mb-4 text-center text-white">
+            Archetypal Leadership Diagnostic
+          </h1>
+
+          <p className="text-white/70 text-center mb-8">
+            Discover your primary leadership archetype and personalized formation practices.
+          </p>
+
+          <div className="space-y-4 mb-8 p-4 bg-black/20 rounded-lg">
+            <h3 className="text-amber-300 font-semibold mb-2">You will discover:</h3>
+            <ul className="text-white/80 text-sm space-y-1">
+              <li>✔ Your primary & secondary archetypes</li>
+              <li>✔ Your strengths & shadows</li>
+              <li>✔ Practices to stay healthy</li>
+              <li>✔ How your archetype fits your team</li>
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <button
+              onClick={() => { setAssessmentMode("individual"); setCurrentStep("assessment"); }}
+              className="bg-gradient-to-r from-amber-500 to-orange-600 p-6 rounded-xl text-white font-bold hover:scale-105 transition flex items-center gap-3"
+            >
+              <span className="text-2xl">👤</span>
+              Individual
+            </button>
+
+            <button
+              onClick={() => { setAssessmentMode("team"); setCurrentStep("assessment"); }}
+              className="bg-gradient-to-r from-blue-500 to-indigo-600 p-6 rounded-xl text-white font-bold hover:scale-105 transition flex items-center gap-3"
+            >
+              <span className="text-2xl">👥</span>
+              Team
+            </button>
+
+          </div>
+
+          <p className="text-center text-white/50 text-xs mt-6">Takes about 5 minutes</p>
+
+        </div>
+      </div>
+    );
+  }
+
+  /* ASSESSMENT */
+  if (currentStep === "assessment") {
+    const i = Object.keys(answers).length;
+    const q = questions[i];
+    const progress = (i / questions.length) * 100;
+
+    if (!q) { calculateResults(); return null; }
+
+    return (
+      <div className="min-h-screen p-6 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 flex items-center justify-center">
+
+        <div className="max-w-3xl w-full">
+
+          <div className="mb-6">
+            <div className="flex justify-between text-white/70 text-sm mb-1">
+              <span>Question {i+1} of {questions.length}</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <div className="w-full bg-white/10 rounded-full h-2">
+              <div className="bg-gradient-to-r from-amber-500 to-orange-600 h-2 rounded-full" style={{width:`${progress}%`}}></div>
+            </div>
+          </div>
+
+          <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-lg border border-white/10">
+
+            <h2 className="text-2xl font-bold mb-6 text-white">{q.text}</h2>
+
+            <div className="space-y-3">
+              {q.options.map((o, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setAnswers(prev => ({...prev,[q.id]:o}))}
+                  className="w-full p-4 bg-white/5 hover:bg-white/10 rounded-xl text-left border border-white/10 hover:border-amber-500/50 transition"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl">○</span>
+                    <span className="text-white">{o.label}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+          </div>
+
+          {i > 0 && (
+            <button
+              onClick={()=>{
+                const newAnswers = {...answers};
+                delete newAnswers[questions[i-1].id];
+                setAnswers(newAnswers);
+              }}
+              className="mt-4 text-white/60 hover:text-white"
+            >
+              ← Back
+            </button>
+          )}
+
+        </div>
+
+      </div>
+    );
+  }
+
+  /* RESULTS */
+  if (currentStep === "results" && results) {
+    const primary = archetypeData[results.primary];
+    const secondary = results.secondary ? archetypeData[results.secondary] : null;
+    const health = getHealthLevel(results.healthScore);
+
+    return (
+      <div className="min-h-screen p-6 md:p-10 bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 overflow-y-auto">
+
+        <div className="max-w-5xl mx-auto">
+
+          <h1 className="text-4xl font-bold text-center text-white mb-6">Your Leadership Profile</h1>
+
+          <div className={`p-8 rounded-2xl bg-gradient-to-br ${primary.color} shadow-xl mb-6`}>
+            <div className="flex items-center gap-4">
+              <div className="text-6xl">{primary.symbol}</div>
+              <div>
+                <h2 className="text-3xl font-bold text-white">{primary.name}</h2>
+                <p className="text-white/90 text-lg">{primary.title}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className={`${health.bg} p-6 rounded-xl border border-white/10 mb-6`}>
+            <h3 className="text-xl font-bold mb-2">Current Health</h3>
+            <div className="flex items-center gap-4">
+              <span className={`text-4xl font-bold ${health.color}`}>{results.healthScore}/5</span>
+              <span className={`${health.color} text-lg`}>{health.label}</span>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+
+            <div className="bg-white/10 p-6 rounded-xl backdrop-blur-xl border border-white/10">
+              <h3 className="text-xl text-green-400 font-bold mb-4">Strengths</h3>
+              <ul className="space-y-2">
+                {primary.strengths.map((s,i)=>(
+                  <li key={i} className="flex gap-2">
+                    <span className="text-green-400">✔</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white/10 p-6 rounded-xl backdrop-blur-xl border border-white/10">
+              <h3 className="text-xl text-orange-400 font-bold mb-4">Shadows</h3>
+              <ul className="space-y-2">
+                {primary.shadows.map((s,i)=>(
+                  <li key={i} className="flex gap-2">
+                    <span className="text-orange-400">○</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </div>
+
+          <div className="bg-purple-900/20 border border-purple-500/30 p-6 rounded-xl mb-6">
+            <h3 className="text-xl text-purple-300 font-bold mb-2">Formation Need</h3>
+            <p>{primary.formation}</p>
+          </div>
+
+          <div className="bg-white/10 p-6 rounded-xl border border-white/10 mb-6">
+            <h3 className="text-xl text-amber-300 font-bold mb-4">What You Need</h3>
+            <ul className="space-y-2">
+              {primary.needs.map((n,i)=>(
+                <li key={i} className="flex gap-2">
+                  <span className="text-amber-400">→</span>
+                  <span>{n}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {secondary && (
+            <div className="bg-white/10 p-6 rounded-xl border border-white/10 mb-6">
+              <h3 className="text-xl font-bold mb-4">Secondary Archetype</h3>
+              <div className={`p-4 rounded-lg bg-gradient-to-r ${secondary.color} mb-3`}>
+                <div className="flex items-center gap-3">
+                  <div className="text-3xl">{secondary.symbol}</div>
+                  <div>
+                    <div className="text-xl font-bold text-white">{secondary.name}</div>
+                    <div className="text-white/90">{secondary.title}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="flex gap-4 justify-center mb-8">
+            <button
+              onClick={()=>window.location.reload()}
+              className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 px-6 rounded-xl hover:scale-105 transition"
+            >
+              ⟳ Take Again
+            </button>
+
+            <button
+              onClick={()=>window.print()}
+              className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3 px-6 rounded-xl hover:scale-105 transition"
+            >
+              ↓ Print
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    );
+  }
+
+  return null;
+}
+
+/* Mount app */
+ReactDOM.createRoot(document.getElementById("root")).render(<ArchetypeDiagnostic />);
+
+</script>
+
+</body>
+</html>
